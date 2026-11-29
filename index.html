@@ -33,7 +33,6 @@
 
     .container { max-width: 900px; margin: 0 auto; }
 
-    /* Header */
     .header {
         display: flex;
         align-items: center;
@@ -59,13 +58,12 @@
     }
     .icon-btn:hover { border-color: var(--primary); }
 
-    /* Stats - 4 κάρτες */
     .stats-container {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 8px;
         margin-bottom: 12px;
-        align-items: stretch; /* Ευθυγράμμιση ύψους */
+        align-items: stretch;
     }
 
     .stat-card {
@@ -107,7 +105,6 @@
         outline: none;
     }
 
-    /* Υπόμνημα */
     .legend {
         display: flex;
         flex-direction: column;
@@ -119,7 +116,6 @@
     .legend span { display: flex; align-items: center; gap: 4px; }
     .legend .sym { font-weight: 900; font-size: 1.1em; }
 
-    /* Μήνες */
     .months-bar {
         display: flex;
         overflow-x: auto;
@@ -144,7 +140,6 @@
     .month-chip:hover { border-color: var(--primary); }
     .month-chip.active { background: var(--primary); color: white; border-color: var(--primary); }
 
-    /* Πλοήγηση */
     .month-nav {
         display: flex;
         align-items: center;
@@ -162,7 +157,6 @@
     }
     .nav-btn:hover { background: var(--card2); }
 
-    /* Ημερολόγιο */
     .calendar {
         background: var(--card);
         border-radius: 12px;
@@ -215,7 +209,6 @@
     .day .day-num { font-weight: bold; font-size: 0.9em; color: var(--text); }
     .day .day-weight { font-size: 0.75em; font-weight: 700; margin-top: 2px; }
 
-    /* Χρωματισμός ολόκληρου του κελιού βάσει τάσης */
     .day.trend-down { background: rgba(76,175,80,0.22); border-color: rgba(76,175,80,0.5); }
     .day.trend-up   { background: rgba(244,67,54,0.22); border-color: rgba(244,67,54,0.5); }
     .day.trend-same { background: rgba(66,165,245,0.22); border-color: rgba(66,165,245,0.5); }
@@ -224,7 +217,6 @@
     .day.trend-up   .day-weight { color: #EF9A9A; }
     .day.trend-same .day-weight { color: #90CAF9; }
 
-    /* Σύμβολο τάσης */
     .day .day-trend {
         position: absolute;
         top: 3px;
@@ -234,10 +226,9 @@
         line-height: 1;
     }
     .day.trend-down .day-trend { color: #66BB6A; }
-    .day.trend-up   .day-trend { color: #EF5350; }
+    .day.trend-up .day-trend { color: #EF5350; }
     .day.trend-same .day-trend { color: #42A5F5; }
 
-    /* Modal */
     .modal-overlay {
         position: fixed; inset: 0;
         background: rgba(0,0,0,0.7);
@@ -289,7 +280,6 @@
     .btn-danger { background: var(--danger); color: white; }
     .btn-secondary { background: var(--card2); color: var(--text); border: 1px solid var(--border); }
 
-    /* Chart */
     .chart-container {
         margin-top: 14px;
         background: var(--card);
@@ -299,7 +289,6 @@
         border: 1px solid var(--border);
     }
 
-    /* Toast Ειδοποίηση */
     .toast {
         position: fixed;
         bottom: 20px;
@@ -329,7 +318,6 @@
     .toast.up { border-color: var(--danger); color: #EF9A9A; }
     .toast.same { border-color: var(--neutral); color: #90CAF9; }
 
-    /* Responsive */
     @media (max-width: 600px) {
         .stats-container { grid-template-columns: repeat(2, 1fr); }
     }
@@ -366,7 +354,6 @@
         </div>
     </div>
 
-    <!-- Stats: 4 κάρτες -->
     <div class="stats-container">
         <div class="stat-card">
             <h3>Τρέχον</h3>
@@ -381,7 +368,6 @@
             <input type="number" id="goalInput" placeholder="kg" step="0.1">
         </div>
         <div class="stat-card">
-            <!-- Αφαιρέθηκε το h3 "Υπόμνημα" για να πιάνει λιγότερο χώρο -->
             <div class="legend" style="margin-top: 0;">
                 <span><span class="sym" style="color:#66BB6A">↓</span> Πράσινο: Πτώση κιλών</span>
                 <span><span class="sym" style="color:#EF5350">↑</span> Κόκκινο: Άνοδος κιλών</span>
@@ -390,17 +376,14 @@
         </div>
     </div>
 
-    <!-- Επιλογή μήνα -->
     <div class="months-bar" id="monthsBar"></div>
 
-    <!-- Πλοήγηση -->
     <div class="month-nav">
         <button class="nav-btn" onclick="changeMonth(-1)">◀</button>
         <h2 id="currentMonthLabel">-</h2>
         <button class="nav-btn" onclick="changeMonth(1)">▶</button>
     </div>
 
-    <!-- Ημερολόγιο -->
     <div class="calendar">
         <div class="weekdays">
             <div>Δευ</div><div>Τρι</div><div>Τετ</div><div>Πεμ</div><div>Παρ</div><div>Σαβ</div><div>Κυρ</div>
@@ -408,16 +391,13 @@
         <div class="days" id="daysGrid"></div>
     </div>
 
-    <!-- Γράφημα -->
     <div class="chart-container">
         <canvas id="weightChart"></canvas>
     </div>
 </div>
 
-<!-- Toast Ειδοποίηση -->
 <div class="toast" id="toast"></div>
 
-<!-- Modal -->
 <div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
     <div class="modal">
         <h3 id="modalTitle">Ημερομηνία</h3>
@@ -441,7 +421,6 @@
     const MONTHS_GR = ['Ιανουάριος','Φεβρουάριος','Μάρτιος','Απρίλιος','Μάιος','Ιούνιος','Ιούλιος','Αύγουστος','Σεπτέμβριος','Οκτώβριος','Νοέμβριος','Δεκέμβριος'];
     const MONTHS_SHORT = ['Ιαν','Φεβ','Μαρ','Απρ','Μάι','Ιούν','Ιούλ','Αύγ','Σεπ','Οκτ','Νοέ','Δεκ'];
 
-    // === Βοηθητικές ===
     function dateKey(y, m, d) {
         return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     }
@@ -449,53 +428,35 @@
     function sortedEntries() { return [...entries].sort((a,b) => a.date.localeCompare(b.date)); }
 
     function getReferenceWeight(dateStr) {
-        const [y, m] = dateStr.split('-').map(Number);
-        const monthStart = `${y}-${String(m).padStart(2,'0')}-01`;
         const sorted = sortedEntries();
-        const inMonth = sorted.filter(e => e.date >= monthStart && e.date < dateStr);
-        if (inMonth.length > 0) return inMonth[inMonth.length - 1].weight;
-        const before = sorted.filter(e => e.date < monthStart);
-        if (before.length > 0) return before[before.length - 1].weight;
+        const previousEntries = sorted.filter(e => e.date < dateStr);
+        if (previousEntries.length > 0) {
+            return previousEntries[previousEntries.length - 1].weight;
+        }
         return null;
     }
 
-    // === Φωνητική & Οπτική Ειδοποίηση ===
     function announceResult(type, diff) {
         let text = "";
         let className = "";
 
-        if (type === 'down') {
-            text = "Πτώση κιλών";
-            className = "down";
-        } else if (type === 'up') {
-            text = "Άνοδος κιλών";
-            className = "up";
-        } else if (type === 'same') {
-            text = "Σταθερά κιλά";
-            className = "same";
-        } else {
-            return; // Δεν υπάρχει προηγούμενη μέτρηση
-        }
+        if (type === 'down') { text = "Πτώση κιλών"; className = "down"; }
+        else if (type === 'up') { text = "Άνοδος κιλών"; className = "up"; }
+        else if (type === 'same') { text = "Σταθερά κιλά"; className = "same"; }
+        else { return; }
 
-        // 1. Φωνητική ειδοποίηση (Text-to-Speech)
         if ('speechSynthesis' in window) {
-            // Ακύρωση τυχόν προηγούμενης ομιλίας
             window.speechSynthesis.cancel();
-            
             const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'el-GR'; // Ελληνική γλώσσα
-            utterance.rate = 1.0;     // Ταχύτητα
-            utterance.pitch = 1.0;    // Τόνος
-            
-            // Προσπάθεια εύρεσης ελληνικής φωνής (προαιρετικό)
+            utterance.lang = 'el-GR';
+            utterance.rate = 1.0;
+            utterance.pitch = 1.0;
             const voices = window.speechSynthesis.getVoices();
             const elVoice = voices.find(v => v.lang.includes('el'));
             if (elVoice) utterance.voice = elVoice;
-
             window.speechSynthesis.speak(utterance);
         }
 
-        // 2. Οπτική ειδοποίηση (Toast)
         const toast = document.getElementById('toast');
         const sign = diff > 0 ? '+' : '';
         const diffText = type !== 'same' ? ` (${sign}${diff.toFixed(1)} kg)` : '';
@@ -504,12 +465,9 @@
         toast.className = `toast show ${className}`;
         
         clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-            toast.classList.remove('show');
-        }, 3500);
+        toastTimeout = setTimeout(() => { toast.classList.remove('show'); }, 3500);
     }
 
-    // === Μήνες bar ===
     function renderMonthsBar() {
         const bar = document.getElementById('monthsBar');
         bar.innerHTML = '';
@@ -536,7 +494,6 @@
         if (active) active.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
     }
 
-    // === Ημερολόγιο ===
     function renderCalendar() {
         const y = viewDate.getFullYear();
         const m = viewDate.getMonth();
@@ -588,7 +545,6 @@
         }
     }
 
-    // === Modal ===
     function openModal(dateStr) {
         selectedDate = dateStr;
         const entry = findEntry(dateStr);
@@ -609,7 +565,6 @@
         const w = parseFloat(document.getElementById('modalWeight').value);
         if (isNaN(w) || w <= 0) { alert('Παρακαλώ εισάγετε έγκυρο βάρος.'); return; }
         
-        // Υπολογισμός αποτελέσματος ΠΡΙΝ την αποθήκευση για να ξέρουμε τι να πούμε
         const ref = getReferenceWeight(selectedDate);
         let type = 'none';
         let diff = 0;
@@ -629,7 +584,6 @@
         renderAll();
         autoSave();
 
-        // Ειδοποίηση με ήχο και οπτικό
         if (type !== 'none') {
             announceResult(type, diff);
         }
@@ -643,7 +597,6 @@
         autoSave();
     }
 
-    // === Στατιστικά ===
     function updateStats() {
         if (entries.length === 0) {
             document.getElementById('currentWeight').textContent = '-';
@@ -661,16 +614,39 @@
         else { el.textContent = '0.0kg'; el.style.color = 'var(--text)'; }
     }
 
-    // === Γράφημα ===
     function updateChart() {
+        const y = viewDate.getFullYear();
+        const m = viewDate.getMonth();
+        const monthStart = `${y}-${String(m+1).padStart(2,'0')}-01`;
+        const monthEnd = `${y}-${String(m+1).padStart(2,'0')}-31`;
+        
         const sorted = sortedEntries();
-        const labels = sorted.map(e => {
-            const [y,m,d] = e.date.split('-');
-            return `${d}/${m}`;
+        const monthEntries = sorted.filter(e => e.date >= monthStart && e.date <= monthEnd);
+
+        // Βρίσκουμε το τελευταίο βάρος πριν από αυτόν τον μήνα
+        const beforeMonth = sorted.filter(e => e.date < monthStart);
+        
+        const labels = [];
+        const data = [];
+
+        // Αν υπάρχει προηγούμενο βάρος, το προσθέτουμε με το όνομα του προηγούμενου μήνα
+        if (beforeMonth.length > 0) {
+            const lastPrev = beforeMonth[beforeMonth.length - 1];
+            const [py, pm, pd] = lastPrev.date.split('-');
+            // Εδώ αντί για "Αφετηρία" γράφουμε την ημέρα και τον μήνα (π.χ. 30/Νοε)
+            labels.push(`${parseInt(pd)}/${MONTHS_SHORT[parseInt(pm)-1]}`);
+            data.push(lastPrev.weight);
+        }
+
+        monthEntries.forEach(e => {
+            const [ey, em, ed] = e.date.split('-');
+            labels.push(`${ed}/${em}`);
+            data.push(e.weight);
         });
-        const data = sorted.map(e => e.weight);
 
         if (myChart) myChart.destroy();
+        if (data.length === 0) return;
+
         myChart = new Chart(document.getElementById('weightChart').getContext('2d'), {
             type: 'line',
             data: {
@@ -683,12 +659,22 @@
                     tension: 0.3, fill: true,
                     pointBackgroundColor: '#1e1e1e',
                     pointBorderColor: '#4CAF50',
-                    pointRadius: 4
+                    pointRadius: 4,
+                    pointHoverRadius: 6
                 }]
             },
             options: {
                 responsive: true,
-                plugins: { legend: { display: false } },
+                plugins: { 
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.parsed.y.toFixed(1) + ' kg';
+                            }
+                        }
+                    }
+                },
                 scales: {
                     y: { beginAtZero: false, grid: { color: '#333' }, ticks: { color: '#aaa' } },
                     x: { grid: { display: false }, ticks: { color: '#aaa' } }
@@ -697,7 +683,6 @@
         });
     }
 
-    // === Αποθήκευση ===
     function autoSave() {
         localStorage.setItem('weightEntries', JSON.stringify(entries));
     }
@@ -752,7 +737,6 @@
         updateChart();
     }
 
-    // === Αρχικοποίηση ===
     document.getElementById('goalInput').value = goal;
     document.getElementById('goalInput').addEventListener('input', (e) => {
         goal = e.target.value;
@@ -764,7 +748,6 @@
         if (e.key === 'Escape') closeModal();
     });
 
-    // Φόρτωση φωνών (κάποιοι browsers τις φορτώνουν ασύγχρονα)
     if ('speechSynthesis' in window) {
         window.speechSynthesis.onvoiceschanged = () => {
             window.speechSynthesis.getVoices();
